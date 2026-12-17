@@ -1,0 +1,77 @@
+### git worktree list
+"C:/Users/pc/Downloads/\327\244\327\250\327\225\327\231\327\247\327\230/ticketrush"      73bc9d7 [main]
+"C:/Users/pc/Downloads/\327\244\327\250\327\225\327\231\327\247\327\230/tr-date"         2d4f362 [hotfix/concert-date]
+"C:/Users/pc/Downloads/\327\244\327\250\327\225\327\231\327\247\327\230/tr-early-access" 81b408e [feature/early-access]
+"C:/Users/pc/Downloads/\327\244\327\250\327\225\327\231\327\247\327\230/tr-hotfix"       704e3ad [hotfix/price]
+"C:/Users/pc/Downloads/\327\244\327\250\327\225\327\231\327\247\327\230/tr-review"       5e6374d [review/noa-refund]
+"C:/Users/pc/Downloads/\327\244\327\250\327\225\327\231\327\247\327\230/tr-security"     b498677 [security/remove-api-key]
+"C:/Users/pc/Downloads/\327\244\327\250\327\225\327\231\327\247\327\230/tr-waitlist"     588f642 [feature/waitlist]
+
+### git branch -a -vv
++ feature/early-access      81b408e (C:/Users/pc/Downloads/פרויקט/tr-early-access) feat(pricing): raise club member quota from 4 to 6 tickets per order
++ feature/waitlist          588f642 (C:/Users/pc/Downloads/פרויקט/tr-waitlist) refactor(waitlist): validate email exactly per spec (@ followed by a dot)
++ hotfix/concert-date       2d4f362 (C:/Users/pc/Downloads/פרויקט/tr-date) fix: correct concert date in events.js
++ hotfix/price              704e3ad (C:/Users/pc/Downloads/פרויקט/tr-hotfix) Revert "perf: faster price formatting"
+* main                      73bc9d7 [origin/main: ahead 17] Merge feature/waitlist: joinWaitlist for sold-out shows
++ review/noa-refund         5e6374d (C:/Users/pc/Downloads/פרויקט/tr-review) [origin/noa/refund: ahead 1] docs(review): code review of noa/refund - service fee wrongly refunded, tests fail
++ security/remove-api-key   b498677 (C:/Users/pc/Downloads/פרויקט/tr-security) security: stop tracking js/config.js (payment API key), ignore it, add config.example.js
+  remotes/origin/HEAD       -> origin/main
+  remotes/origin/dana/promo d4b1e35 test: add student discount tests
+  remotes/origin/main       6e5b25d feat: friendlier message for empty quantity
+  remotes/origin/noa/refund f7e8785 test: refund tests
+  remotes/origin/ruth/fixes fee9f58 wip: try new fonts
+
+### git log --graph --oneline --all -n 80
+*   73bc9d7 (HEAD -> main, tag: v1.1) Merge feature/waitlist: joinWaitlist for sold-out shows
+|\  
+| * 588f642 (feature/waitlist) refactor(waitlist): validate email exactly per spec (@ followed by a dot)
+| * 6bc1e0c feat(waitlist): joinWaitlist adds normalized, valid, unique emails to a new list
+* |   0c53995 Merge feature/early-access: club early access + student promo (quota 6)
+|\ \  
+| * | 81b408e (feature/early-access) feat(pricing): raise club member quota from 4 to 6 tickets per order
+| * | 96c590a Merge main into feature/early-access (bring in 0.00 price hotfix)
+| |\| 
+| * |   c741f6b Merge origin/dana/promo into feature/early-access
+| |\ \  
+| | * | d4b1e35 (origin/dana/promo) test: add student discount tests
+| | * | 0841085 feat: student discount (15%)
+| * | | a038044 feat(pricing): member quota of 4 tickets and reject invalid quantities (null)
+| * | | 457737a feat(pricing): 20% member discount on ticket price, service fee unchanged
+| |/ /  
+* | |   0b365eb Merge security/remove-api-key: untrack payment API key
+|\ \ \  
+| * | | b498677 (security/remove-api-key) security: stop tracking js/config.js (payment API key), ignore it, add config.example.js
+|/ / /  
+* | |   9d0f961 Merge hotfix/concert-date: correct concert date (cherry-picked from ruth/fixes)
+|\ \ \  
+| |_|/  
+|/| |   
+| * | 2d4f362 (hotfix/concert-date) fix: correct concert date in events.js
+|/ /  
+* |   ab73fcf Merge hotfix/price: fix 0.00 price display
+|\ \  
+| |/  
+|/|   
+| * 704e3ad (hotfix/price) Revert "perf: faster price formatting"
+|/  
+| * 5e6374d (review/noa-refund) docs(review): code review of noa/refund - service fee wrongly refunded, tests fail
+| * f7e8785 (origin/noa/refund) test: refund tests
+| * 61bfedd feat: refund calculation for cancelled orders
+|/  
+| * fee9f58 (origin/ruth/fixes) wip: try new fonts
+| * 72063d7 debug: dump state to console
+| * 20cd6a9 WIP: try removing ticket limits
+| * 8284d98 fix: correct concert date in events.js
+| * 339324e WIP: new checkout flow (do not merge)
+|/  
+* 6e5b25d (origin/main, origin/HEAD) feat: friendlier message for empty quantity
+* 9119fe2 fix: typo in hero heading
+* a61f4ad feat: add footer with links
+* 73924c4 perf: faster price formatting
+* 03bd4dd docs: update artist lineup text
+* c44fbf8 feat: add early-access promo banner
+* 62f48b5 (tag: v1.0) feat: purchase page UI
+* f4c58bc feat: payment provider config
+* 2cc7e97 feat: event details data
+* 8a944f6 feat: ticket price calculation with tests
+* ed1b1e9 Initial commit: project skeleton and exercise tooling
