@@ -1,8 +1,7 @@
 // רשימת המתנה לכרטיסים שאזלו
 function isValidEmail(email) {
   const at = email.indexOf('@');
-  if (at < 1) return false;
-  return email.indexOf('.', at + 2) !== -1 && !email.endsWith('.');
+  return at !== -1 && email.indexOf('.', at) !== -1;
 }
 
 // מחזירה מערך חדש – לא משנה את list
